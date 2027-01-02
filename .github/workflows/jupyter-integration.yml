@@ -29,6 +29,8 @@ jobs:
           npm run build:jupyter
       - name: Build and test the Jupyter extension
         working-directory: jupyter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           jlpm install
           jlpm build:prod
